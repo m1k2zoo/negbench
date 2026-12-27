@@ -8,6 +8,7 @@ This repository is **a work in progress**, and the authors welcome feedback, sug
 
 ## Updates & Changelog
 
+- **[12/2026]** 🖼️ **Synthetic images released:** The original synthetic images were lost, so we generated new ones with [SpaceVLM](https://arxiv.org/abs/2511.12331). **[Download the images and metadata](https://drive.google.com/drive/folders/1-OikZzqqhmdAl5vC41gaXcQ12SP6Xuvr?usp=sharing)**. The annotation files are unchanged and come with the [preprocessed CSV files](https://drive.google.com/drive/folders/1kSEq0mkV1t1T8GuOAM65iz_iAA7e5gxB?usp=sharing); unzip the images in `benchmarks/` and their paths work as they are. The new images differ from the original ones, so results are not directly comparable with the paper. If you use this dataset, please cite both NegBench and SpaceVLM (see [Citation](#citation)).
 - **[03/2025]** 🛠 **Bug Fix:** Added feature normalization (L2 normalization of image and text embeddings) before computing the dot product in MCQ evaluations of CLIP-like models. The code now correctly applies normalization. This change affects the numbers in Figure 4 of the preprint, but the overall trends remain consistent. See updated values in [`results/mcq/1_baseline_total.csv`](results/mcq/1_baseline_total.csv) and [`results/mcq/2_scaling_clip_total.csv`](results/mcq/2_scaling_clip_total.csv). Our updated finetuned model numbers are in [`results/mcq/3_finetuned_total.csv`](results/mcq/3_finetuned_total.csv).
 - **[03/2025]** 🎉 **NegBench is accepted to CVPR 2025!**
 - **[01/2025]** 🚀 **Initial Release:** Code to reproduce main retrieval and MCQ results of the preprint is now available.
@@ -56,6 +57,17 @@ If you find this work useful in your research, please cite our paper:
   title={Vision-Language Models Do Not Understand Negation},
   author={Alhamoud, Kumail and Alshammari, Shaden and Tian, Yonglong and Li, Guohao and Torr, Philip and Kim, Yoon and Ghassemi, Marzyeh},
   journal={arXiv preprint arXiv:2501.09425},
+  year={2025}
+}
+```
+
+If you use the regenerated synthetic images (see the 12/2026 update), please also cite SpaceVLM:
+
+```bibtex
+@article{kazemiranjbar2025spacevlm,
+  title={SpaceVLM: Sub-Space Modeling of Negation in Vision-Language Models},
+  author={Kazemi Ranjbar, Sepehr and Alhamoud, Kumail and Ghassemi, Marzyeh},
+  journal={arXiv preprint arXiv:2511.12331},
   year={2025}
 }
 ```
